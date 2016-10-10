@@ -31,6 +31,8 @@ ifeq ($(BR2_PACKAGE_QT5BASE_QREAL_FLOAT),y)
 QT5BASE_CONFIGURE_OPTS += -qreal float
 endif
 
+QT5BASE_CONFIGURE_OPTS += $(call qstrip,$(BR2_PACKAGE_QT5BASE_CUSTOM_CONF_OPTS))
+
 # Uses libgbm from mesa3d
 ifeq ($(BR2_PACKAGE_MESA3D_OPENGL_EGL),y)
 QT5BASE_CONFIGURE_OPTS += -kms -gbm
