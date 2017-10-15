@@ -1,0 +1,39 @@
+#!/bin/sh
+#
+# Start graphing
+#
+
+start() {
+	printf "Fetching latest binary: "
+	HOME=/root scp -i /etc/dropbear/dropbear_ecdsa_host_key beagleboard@deploy.dalakolonin.local:deploy/influxdb_graphing /storage/
+	if [ "$?" != "0" ];
+	then
+		echo "FAIL, using builtin"
+		cp /usr/bin/influxdb_graphing /storage/
+	fi
+
+	printf "Starting influxdb_graphing: "
+	/storage/influxdb_graphing -qws &
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+}
+
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	printf "Stopping influxdb_graphing: "
+	killall influxdb_graphing
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+	;;
+  restart|reload)
+	"$0" stop
+	"$0" start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+
