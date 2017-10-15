@@ -4,15 +4,8 @@
 #
 ################################################################################
 
-# SDK 5_01_01_01 only support EABIhf so we downgrade to 5_01_00_01 if EABIhf is
-# not available.
-ifeq ($(BR2_ARM_EABIHF),y)
-TI_GFX_VERSION = 5_01_01_02
-TI_GFX_SOURCE = Graphics_SDK_setuplinux_hardfp_$(TI_GFX_VERSION).bin
-else
-TI_GFX_VERSION = 5_01_00_01
-TI_GFX_SOURCE = Graphics_SDK_setuplinux_softfp_$(TI_GFX_VERSION).bin
-endif
+TI_GFX_VERSION = 4_06_00_01
+TI_GFX_SOURCE = Graphics_SDK_setuplinux_$(TI_GFX_VERSION).bin
 
 TI_GFX_SO_VERSION = 1.10.2359475
 TI_GFX_SITE = http://downloads.ti.com/dsps/dsps_public_sw/sdo_sb/targetcontent/gfxsdk/$(TI_GFX_VERSION)/exports
@@ -67,7 +60,7 @@ TI_GFX_DEMO_MAKE_OPTS = \
 	PLAT_AR="$(TARGET_AR)"
 
 # The only required binary is pvrsrvctl all others are optional
-TI_GFX_BIN = pvrsrvctl
+TI_GFX_BIN = pvrsrvinit
 
 ifeq ($(BR2_PACKAGE_TI_GFX_DEBUG),y)
 TI_GFX_BIN += \
@@ -90,7 +83,7 @@ TI_GFX_DEMOS_LOC = GFX_Linux_SDK/OGLES2/SDKPackage/Demos
 TI_GFX_DEMOS_MAKE_LOC = OGLES2/Build/LinuxGeneric
 TI_GFX_DEMOS_BIN_LOC = OGLES2/Build/LinuxARMV7/ReleaseRaw/
 
-TI_GFX_HDR_DIRS = OGLES2/EGL OGLES2/EWS OGLES2/GLES2 OGLES2/KHR \
+TI_GFX_HDR_DIRS = OGLES2/EGL OGLES2/GLES2 OGLES2/KHR \
 	OGLES/GLES bufferclass_ti/ pvr2d/ wsegl/
 
 define TI_GFX_EXTRACT_CMDS
@@ -156,7 +149,9 @@ define TI_GFX_INSTALL_STAGING_CMDS
 endef
 
 define TI_GFX_INSTALL_KM_CMDS
-	$(TARGET_MAKE_ENV) $(MAKE) $(TI_GFX_KM_MAKE_OPTS) -C $(@D)/GFX_Linux_KM install
+	$(TARGET_MAKE_ENV) $(MAKE1) $(LINUX_MAKE_FLAGS) -C $(LINUX_DIR) M=$(@D)/GFX_Linux_KM modules_install
+	rm -f $(TARGET_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/build
+	rm -f $(TARGET_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/source
 endef
 
 define TI_GFX_INSTALL_BINS_CMDS
