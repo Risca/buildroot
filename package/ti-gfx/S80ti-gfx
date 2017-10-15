@@ -22,9 +22,8 @@ start() {
 	mknod /dev/pvrsrvkm c $pvr_maj 0
 	chmod 600 /dev/pvrsrvkm
 
-	if ! /usr/bin/pvrsrvctl --start --no-module; then
-		echo "ti-gfx: unable to start server"
-	fi
+	# Run the PVR initialisation server
+	/usr/bin/pvrsrvinit
 }
 
 stop() {
