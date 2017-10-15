@@ -48,6 +48,11 @@ config BR2_PACKAGE_QT5BASE_EXAMPLES
 	help
 	  If unsure, say N.
 
+config BR2_PACKAGE_QT5BASE_QREAL_FLOAT
+	bool "Use float for qreal"
+	help
+	  This option make Qt5base use float for qreal instead of double
+
 config BR2_PACKAGE_QT5BASE_NETWORK
 	def_bool y
 
