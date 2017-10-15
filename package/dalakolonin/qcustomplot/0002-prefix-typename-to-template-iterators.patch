@@ -1,0 +1,120 @@
+--- qcustomplot/qcustomplot.h	2016-12-11 00:01:38.894811889 +0100
++++ qcustomplot/qcustomplot.h	2016-12-11 00:01:00.824983831 +0100
+@@ -2713,7 +2713,7 @@
+     *begin() = data;
+   } else // handle inserts, maintaining sorted keys
+   {
+-    QCPDataContainer<DataType>::iterator insertionPoint = std::lower_bound(begin(), end(), data, qcpLessThanSortKey<DataType>);
++    typename QCPDataContainer<DataType>::iterator insertionPoint = std::lower_bound(begin(), end(), data, qcpLessThanSortKey<DataType>);
+     mData.insert(insertionPoint, data);
+   }
+ }
+@@ -2726,8 +2726,8 @@
+ template <class DataType>
+ void QCPDataContainer<DataType>::removeBefore(qreal sortKey)
+ {
+-  QCPDataContainer<DataType>::iterator it = begin();
+-  QCPDataContainer<DataType>::iterator itEnd = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::iterator it = begin();
++  typename QCPDataContainer<DataType>::iterator itEnd = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
+   mPreallocSize += itEnd-it; // don't actually delete, just add it to the preallocated block (if it gets too large, squeeze will take care of it)
+   if (mAutoSqueeze)
+     performAutoSqueeze();
+@@ -2741,8 +2741,8 @@
+ template <class DataType>
+ void QCPDataContainer<DataType>::removeAfter(qreal sortKey)
+ {
+-  QCPDataContainer<DataType>::iterator it = std::upper_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
+-  QCPDataContainer<DataType>::iterator itEnd = end();
++  typename QCPDataContainer<DataType>::iterator it = std::upper_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::iterator itEnd = end();
+   mData.erase(it, itEnd); // typically adds it to the postallocated block
+   if (mAutoSqueeze)
+     performAutoSqueeze();
+@@ -2761,8 +2761,8 @@
+   if (sortKeyFrom >= sortKeyTo || isEmpty())
+     return;
+   
+-  QCPDataContainer<DataType>::iterator it = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKeyFrom), qcpLessThanSortKey<DataType>);
+-  QCPDataContainer<DataType>::iterator itEnd = std::upper_bound(it, end(), DataType::fromSortKey(sortKeyTo), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::iterator it = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKeyFrom), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::iterator itEnd = std::upper_bound(it, end(), DataType::fromSortKey(sortKeyTo), qcpLessThanSortKey<DataType>);
+   mData.erase(it, itEnd);
+   if (mAutoSqueeze)
+     performAutoSqueeze();
+@@ -2780,7 +2780,7 @@
+ template <class DataType>
+ void QCPDataContainer<DataType>::remove(qreal sortKey)
+ {
+-  QCPDataContainer::iterator it = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer::iterator it = std::lower_bound(begin(), end(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
+   if (it != end() && it->sortKey() == sortKey)
+   {
+     if (it == begin())
+@@ -2870,7 +2870,7 @@
+   if (isEmpty())
+     return constEnd();
+   
+-  QCPDataContainer<DataType>::const_iterator it = std::lower_bound(constBegin(), constEnd(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::const_iterator it = std::lower_bound(constBegin(), constEnd(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
+   if (expandedRange && it != constBegin()) // also covers it == constEnd case, and we know --constEnd is valid because mData isn't empty
+     --it;
+   return it;
+@@ -2897,7 +2897,7 @@
+   if (isEmpty())
+     return constEnd();
+   
+-  QCPDataContainer<DataType>::const_iterator it = std::upper_bound(constBegin(), constEnd(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
++  typename QCPDataContainer<DataType>::const_iterator it = std::upper_bound(constBegin(), constEnd(), DataType::fromSortKey(sortKey), qcpLessThanSortKey<DataType>);
+   if (expandedRange && it != constEnd())
+     ++it;
+   return it;
+@@ -2931,8 +2931,8 @@
+   bool haveUpper = false;
+   qreal current;
+   
+-  QCPDataContainer<DataType>::const_iterator it = constBegin();
+-  QCPDataContainer<DataType>::const_iterator itEnd = constEnd();
++  typename QCPDataContainer<DataType>::const_iterator it = constBegin();
++  typename QCPDataContainer<DataType>::const_iterator itEnd = constEnd();
+   if (signDomain == QCP::sdBoth) // range may be anywhere
+   {
+     if (DataType::sortKeyIsMainKey()) // if DataType is sorted by main key (e.g. QCPGraph, but not QCPCurve), use faster algorithm by finding just first and last key with non-NaN value
+@@ -3054,8 +3054,8 @@
+   bool haveLower = false;
+   bool haveUpper = false;
+   QCPRange current;
+-  QCPDataContainer<DataType>::const_iterator itBegin = constBegin();
+-  QCPDataContainer<DataType>::const_iterator itEnd = constEnd();
++  typename QCPDataContainer<DataType>::const_iterator itBegin = constBegin();
++  typename QCPDataContainer<DataType>::const_iterator itEnd = constEnd();
+   if (DataType::sortKeyIsMainKey() && restrictKeyRange)
+   {
+     itBegin = findBegin(inKeyRange.lower);
+@@ -3063,7 +3063,7 @@
+   }
+   if (signDomain == QCP::sdBoth) // range may be anywhere
+   {
+-    for (QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
++    for (typename QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
+     {
+       if (restrictKeyRange && (it->mainKey() < inKeyRange.lower || it->mainKey() > inKeyRange.upper))
+         continue;
+@@ -3081,7 +3081,7 @@
+     }
+   } else if (signDomain == QCP::sdNegative) // range may only be in the negative sign domain
+   {
+-    for (QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
++    for (typename QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
+     {
+       if (restrictKeyRange && (it->mainKey() < inKeyRange.lower || it->mainKey() > inKeyRange.upper))
+         continue;
+@@ -3099,7 +3099,7 @@
+     }
+   } else if (signDomain == QCP::sdPositive) // range may only be in the positive sign domain
+   {
+-    for (QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
++    for (typename QCPDataContainer<DataType>::const_iterator it = itBegin; it != itEnd; ++it)
+     {
+       if (restrictKeyRange && (it->mainKey() < inKeyRange.lower || it->mainKey() > inKeyRange.upper))
+         continue;

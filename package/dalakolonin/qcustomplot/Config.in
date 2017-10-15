@@ -1,0 +1,7 @@
+config BR2_PACKAGE_QCUSTOMPLOT
+	bool "QCustomPlot"
+	depends on BR2_PACKAGE_QT5BASE_GUI || BR2_PACKAGE_QT_GUI_MODULE
+	help
+	  QCustomPlot is a Qt C++ widget for plotting and data visualization.
+
+	  http://www.qcustomplot.com/

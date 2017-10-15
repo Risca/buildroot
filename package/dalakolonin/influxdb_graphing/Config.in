@@ -1,0 +1,6 @@
+config BR2_PACKAGE_INFLUXDB_GRAPHING
+	bool "InfluxDB graph tool"
+	depends on BR2_PACKAGE_QT5BASE_GUI || BR2_PACKAGE_QT_GUI_MODULE
+	select BR2_PACKAGE_QCUSTOMPLOT
+	help
+	  Provides a simple graphing tool for influxDB data
