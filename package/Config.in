@@ -2246,3 +2246,7 @@ menu "Text editors and viewers"
 endmenu
 
 endmenu
+
+menu "Dalakolonin"
+	source "package/dalakolonin/Config.in"
+endmenu
