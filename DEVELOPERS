@@ -426,6 +426,7 @@ F:	package/adwaita-icon-theme/
 F:	package/eudev/
 F:	package/hicolor-icon-theme/
 F:	package/jemalloc/
+F:	package/meson/
 F:	package/ninja/
 F:	package/pkg-meson.mk
 F:	package/smack/
