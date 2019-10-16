@@ -5,7 +5,7 @@
 ################################################################################
 
 INFLUXDB_GRAPHING_SITE_METHOD = git
-INFLUXDB_GRAPHING_SITE = ssh://gitolite3@rack-server-1.local/influxdb_graphing.git
+INFLUXDB_GRAPHING_SITE = ssh://git@dalakolonin.se/influxdb_graphing.git
 INFLUXDB_GRAPHING_VERSION = master
 
 INFLUXDB_GRAPHING_DEPENDENCIES += qcustomplot
