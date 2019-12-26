@@ -1,0 +1,14 @@
+--- host-gcc-final-4.9.4/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc.old	2017-10-29 15:54:09.862082083 +0100
++++ host-gcc-final-4.9.4/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc	2017-10-29 16:32:19.974438705 +0100
+@@ -680,7 +680,11 @@
+   unsigned IOCTL_EQL_SETSLAVECFG = EQL_SETSLAVECFG;
+ #if EV_VERSION > (0x010000)
+   unsigned IOCTL_EVIOCGKEYCODE_V2 = EVIOCGKEYCODE_V2;
++#if defined(EVIOCGPROP)
+   unsigned IOCTL_EVIOCGPROP = EVIOCGPROP(0);
++#else
++  unsigned IOCTL_EVIOCGPROP = IOCTL_NOT_PRESENT;
++#endif
+   unsigned IOCTL_EVIOCSKEYCODE_V2 = EVIOCSKEYCODE_V2;
+ #else
+   unsigned IOCTL_EVIOCGKEYCODE_V2 = IOCTL_NOT_PRESENT;
