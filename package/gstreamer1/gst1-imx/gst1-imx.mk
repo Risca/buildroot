@@ -56,17 +56,17 @@ endif
 define GST1_IMX_CONFIGURE_CMDS
 	cd $(@D); \
 		$(TARGET_CONFIGURE_OPTS) \
-		$(HOST_DIR)/usr/bin/python2 ./waf configure $(GST1_IMX_CONF_OPTS)
+		$(HOST_DIR)/bin/python2 ./waf configure $(GST1_IMX_CONF_OPTS)
 endef
 
 define GST1_IMX_BUILD_CMDS
 	cd $(@D); \
-		$(HOST_DIR)/usr/bin/python2 ./waf build -j $(PARALLEL_JOBS)
+		$(HOST_DIR)/bin/python2 ./waf build -j $(PARALLEL_JOBS)
 endef
 
 define GST1_IMX_INSTALL_TARGET_CMDS
 	cd $(@D); \
-		$(HOST_DIR)/usr/bin/python2 ./waf --destdir=$(TARGET_DIR) \
+		$(HOST_DIR)/bin/python2 ./waf --destdir=$(TARGET_DIR) \
 		install
 endef
 

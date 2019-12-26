@@ -45,7 +45,7 @@ endif
 define JACK2_CONFIGURE_CMDS
 	(cd $(@D); \
 		$(TARGET_CONFIGURE_OPTS)	\
-		$(HOST_DIR)/usr/bin/python2 ./waf configure \
+		$(HOST_DIR)/bin/python2 ./waf configure \
 		--prefix=/usr			\
 		--alsa				\
 		$(JACK2_CONF_OPTS)		\
@@ -55,20 +55,20 @@ endef
 define JACK2_BUILD_CMDS
 	(cd $(@D); \
 		$(TARGET_CONFIGURE_OPTS) \
-		$(HOST_DIR)/usr/bin/python2 ./waf build -j $(PARALLEL_JOBS))
+		$(HOST_DIR)/bin/python2 ./waf build -j $(PARALLEL_JOBS))
 endef
 
 define JACK2_INSTALL_TARGET_CMDS
 	(cd $(@D); \
 		$(TARGET_CONFIGURE_OPTS) \
-		$(HOST_DIR)/usr/bin/python2 ./waf --destdir=$(TARGET_DIR) \
+		$(HOST_DIR)/bin/python2 ./waf --destdir=$(TARGET_DIR) \
 		install)
 endef
 
 define JACK2_INSTALL_STAGING_CMDS
 	(cd $(@D); \
 		$(TARGET_CONFIGURE_OPTS) \
-		$(HOST_DIR)/usr/bin/python2 ./waf --destdir=$(STAGING_DIR) \
+		$(HOST_DIR)/bin/python2 ./waf --destdir=$(STAGING_DIR) \
 		install)
 endef
 

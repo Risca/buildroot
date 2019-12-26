@@ -13,23 +13,23 @@ LIBIMXVPUAPI_INSTALL_STAGING = YES
 
 define LIBIMXVPUAPI_CONFIGURE_CMDS
 	cd $(@D); \
-	$(TARGET_CONFIGURE_OPTS) $(HOST_DIR)/usr/bin/python2 ./waf configure \
+	$(TARGET_CONFIGURE_OPTS) $(HOST_DIR)/bin/python2 ./waf configure \
 		--prefix=/usr --libdir=/usr/lib
 endef
 
 define LIBIMXVPUAPI_BUILD_CMDS
 	cd $(@D); \
-	$(HOST_DIR)/usr/bin/python2 ./waf build -j $(PARALLEL_JOBS)
+	$(HOST_DIR)/bin/python2 ./waf build -j $(PARALLEL_JOBS)
 endef
 
 define LIBIMXVPUAPI_INSTALL_STAGING_CMDS
 	cd $(@D); \
-	$(HOST_DIR)/usr/bin/python2 ./waf --destdir=$(STAGING_DIR) install
+	$(HOST_DIR)/bin/python2 ./waf --destdir=$(STAGING_DIR) install
 endef
 
 define LIBIMXVPUAPI_INSTALL_TARGET_CMDS
 	cd $(@D); \
-	$(HOST_DIR)/usr/bin/python2 ./waf --destdir=$(TARGET_DIR) install
+	$(HOST_DIR)/bin/python2 ./waf --destdir=$(TARGET_DIR) install
 endef
 
 $(eval $(generic-package))
