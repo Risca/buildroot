@@ -16,7 +16,7 @@ GMOCK_DEPENDENCIES = gtest host-gmock
 
 # GMock 1.7.0 relies on Python 2.7 syntax which is NOT compatible with Python3.
 HOST_GMOCK_DEPENDENCIES = host-python
-HOST_GMOCK_PYTHONPATH=$(HOST_DIR)/usr/lib/python$(PYTHON_VERSION_MAJOR)/site-packages
+HOST_GMOCK_PYTHONPATH=$(HOST_DIR)/lib/python$(PYTHON_VERSION_MAJOR)/site-packages
 
 # Static linking is required in order to keep the GMock package completely
 # separated from GTest. According to GMock's README file:
