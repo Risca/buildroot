@@ -22,6 +22,7 @@ QT5WEBENGINE_DEPENDENCIES += xlib_libXScrnSaver xlib_libXcomposite \
 	xlib_libXcursor xlib_libXi xlib_libXrandr xlib_libXtst
 endif
 
+QT5WEBENGINE_QMAKEFLAGS += QMAKE_CFLAGS+="-march=armv7-a -mtune=$(BR2_GCC_TARGET_CPU) -mfloat-abi=$(BR2_GCC_TARGET_FLOAT_ABI) -mfpu=$(BR2_GCC_TARGET_FPU) $(if $(BR2_ARM_CPU_HAS_THUMB2),-mthumb,-marm)"
 QT5WEBENGINE_QMAKEFLAGS += WEBENGINE_CONFIG+=use_system_ffmpeg
 
 ifeq ($(BR2_PACKAGE_QT5WEBENGINE_PROPRIETARY_CODECS),y)
