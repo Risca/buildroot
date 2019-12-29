@@ -30,4 +30,9 @@ define INFLUXDB_GRAPHING_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 755 -t $(TARGET_DIR)/usr/bin $(@D)/influxdb_graphing
 endef
 
+define INFLUXDB_GRAPHING_INSTALL_INIT_SYSV
+	$(INSTALL) -D -m 755 -t $(TARGET_DIR)/etc/init.d \
+		$(INFLUXDB_GRAPHING_PKGDIR)/S99influxdb_graphing
+endef
+
 $(eval $(generic-package))
