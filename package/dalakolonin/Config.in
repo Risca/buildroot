@@ -1,2 +1,3 @@
-source "package/dalakolonin/qcustomplot/Config.in"
 source "package/dalakolonin/influxdb_graphing/Config.in"
+source "package/dalakolonin/qcustomplot/Config.in"
+source "package/dalakolonin/magic-mirror/Config.in"

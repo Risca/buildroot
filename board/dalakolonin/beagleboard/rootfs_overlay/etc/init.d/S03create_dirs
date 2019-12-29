@@ -6,19 +6,24 @@
 MENDER_DATA_DIR="/data/mender"
 
 case "$1" in
-  start)
-       mkdir -pv /data/MagicMirror
-       mkdir -pv "${MENDER_DATA_DIR}"
-       if [ ! -e "${MENDER_DATA_DIR}/device_type" ]; then
-	       ln -sv /etc/mender/device_type "${MENDER_DATA_DIR}";
-       fi
+    start)
+        mkdir -pv /data/MagicMirror
+        if [ ! -f /data/MagicMirror/google_calendar_encryption_key ]; then
+            # Generate random encryption key
+            LC_ALL=C tr -dc 'A-Za-z0-9!"#$%&'\''()*+,-./:;<=>?@[\]^_`{|}~' </dev/urandom | head -c 13 > /data/MagicMirror/google_calendar_encryption_key
+        fi
 
-       ;;
-  stop|restart|reload)
-	;;
-  *)
-       echo "Usage: $0 {start}"
-       exit 1
+        mkdir -pv "${MENDER_DATA_DIR}"
+        if [ ! -e "${MENDER_DATA_DIR}/device_type" ]; then
+            ln -sv /etc/mender/device_type "${MENDER_DATA_DIR}";
+        fi
+
+        ;;
+    stop|restart|reload)
+        ;;
+    *)
+        echo "Usage: $0 {start}"
+        exit 1
 esac
 
 exit $?
