@@ -1,0 +1,7 @@
+config BR2_PACKAGE_MAGIC_MIRROR
+	bool "Magic mirror"
+	depends on BR2_PACKAGE_QT5BASE_GUI && BR2_PACKAGE_QT5BASE_NETWORK
+	help
+	  Magic mirror built with Qt5
+
+	  https://github.com/Risca/magicmirror
