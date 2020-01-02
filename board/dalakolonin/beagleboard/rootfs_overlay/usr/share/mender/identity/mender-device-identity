@@ -1,0 +1,24 @@
+#!/bin/sh
+
+# Use sed to print lines starting with $1 in $2, then prints $3=$value
+printProcValue() {
+	prefix=$1
+	file=$2
+	key=$3
+	value=$(sed -n -e "/^${prefix}/ s/.*\:\s*//p" "${file}")
+	if [ -z "${value}" ]; then
+		echo "${key}=Unknown"
+	else
+		echo "${key}=${value}"
+	fi
+}
+
+printProcValue "Hardware" "/proc/cpuinfo" "Hardware"
+
+rev="$( (fw_printenv beaglerev || echo beaglerev=Unknown) | cut -d'=' -f2-)"
+echo "BeagleRev=${rev}"
+
+printProcValue "SoC"    "/proc/socinfo" "Soc"
+printProcValue "IDCODE" "/proc/socinfo" "SocId"
+printProcValue "Pr. ID" "/proc/socinfo" "ProductionId"
+printProcValue "Die ID" "/proc/socinfo" "DieId"
