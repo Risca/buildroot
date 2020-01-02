@@ -3,10 +3,16 @@
 # Create some directories during boot
 #
 
+MENDER_DATA_DIR="/data/mender"
+
 case "$1" in
   start)
-       mkdir -pv /data/mender
        mkdir -pv /data/MagicMirror
+       mkdir -pv "${MENDER_DATA_DIR}"
+       if [ ! -e "${MENDER_DATA_DIR}/device_type" ]; then
+	       ln -sv /etc/mender/device_type "${MENDER_DATA_DIR}";
+       fi
+
        ;;
   stop|restart|reload)
 	;;
