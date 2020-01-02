@@ -25,6 +25,7 @@ BR2_ENABLE_LOCALE_WHITELIST="C en_US sv_SE"
 BR2_TARGET_TZ_ZONELIST="etcetera europe"
 BR2_TARGET_LOCALTIME="Europe/Stockholm"
 BR2_ROOTFS_OVERLAY="board/dalakolonin/beagleboard/rootfs_overlay"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="board/dalakolonin/beagleboard/post-image.sh"
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_VERSION=y
 BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="3.2.84"
