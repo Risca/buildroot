@@ -1,0 +1,80 @@
+--- libical-3.0.7/CMakeLists.txt	2019-12-15 13:29:18.000000000 +0100
++++ libical-3.0.7/CMakeLists.txt	2020-01-25 00:02:06.611545287 +0100
+@@ -416,6 +416,7 @@
+ #
+ # Compiler settings
+ #
++link_directories(${CMAKE_BINARY_DIR}/lib)
+ if(CMAKE_COMPILER_IS_GNUCC OR "${CMAKE_C_COMPILER_ID}" MATCHES "Clang")
+   include(CheckCCompilerFlag)
+   check_c_compiler_flag(-Wunused-but-set-variable HAVE_GCC_UNUSED_BUT_SET)
+--- libical-3.0.7/src/libical/CMakeLists.txt	2020-01-25 00:02:06.735546647 +0100
++++ libical-3.0.7/src/libical/CMakeLists.txt	2020-01-25 00:20:44.531910569 +0100
+@@ -326,12 +326,12 @@
+   add_definitions(-DBUILD_LIBICALDLL)
+ 
+   add_library(ical_cxx ${LIBRARY_TYPE} ${icalcxx_LIB_SRCS})
+-  add_dependencies(ical_cxx ical-header)
++  add_dependencies(ical_cxx ical ical-header)
+   if(NOT SHARED_ONLY)
+     add_library(ical_cxx-static STATIC ${icalcxx_LIB_SRCS})
+     add_dependencies(ical_cxx-static ical-header)
+   endif()
+-  target_link_libraries(ical_cxx ical ${CMAKE_THREAD_LIBS_INIT})
++  target_link_libraries(ical_cxx -lical ${CMAKE_THREAD_LIBS_INIT})
+ 
+   if(MSVC)
+     set_target_properties(ical_cxx PROPERTIES PREFIX "lib")
+--- libical-3.0.7/src/libicalss/CMakeLists.txt	2019-12-15 13:29:18.000000000 +0100
++++ libical-3.0.7/src/libicalss/CMakeLists.txt	2020-01-25 00:02:06.791547263 +0100
+@@ -78,13 +78,13 @@
+ )
+ 
+ add_library(icalss ${LIBRARY_TYPE} ${icalss_LIB_SRCS})
+-add_dependencies(icalss ical-header icalss-header)
++add_dependencies(icalss ical-header icalss-header ical)
+ if(NOT SHARED_ONLY)
+   add_library(icalss-static STATIC ${icalss_LIB_SRCS})
+   add_dependencies(icalss-static ical-header icalss-header)
+ endif()
+ 
+-target_link_libraries(icalss ical)
++target_link_libraries(icalss -lical)
+ if(BDB_FOUND)
+   target_link_libraries(icalss ${BDB_LIBRARY})
+ endif()
+@@ -134,13 +134,13 @@
+     )
+   endif()
+   add_library(icalss_cxx ${LIBRARY_TYPE} ${icalsscxx_LIB_SRCS})
+-  add_dependencies(icalss_cxx ical-header icalss-header)
++  add_dependencies(icalss_cxx ical_cxx ical-header icalss icalss-header)
+   if(NOT SHARED_ONLY)
+     add_library(icalss_cxx-static STATIC ${icalsscxx_LIB_SRCS})
+-    add_dependencies(icalss_cxx-static ical-header icalss-header)
++    add_dependencies(icalss_cxx-static ical_cxx ical-header icalss icalss-header)
+   endif()
+ 
+-  target_link_libraries(icalss_cxx icalss ical_cxx ${CMAKE_THREAD_LIBS_INIT})
++  target_link_libraries(icalss_cxx -licalss -lical_cxx ${CMAKE_THREAD_LIBS_INIT})
+ 
+   if(MSVC)
+     set_target_properties(icalss_cxx PROPERTIES PREFIX "lib")
+--- libical-3.0.7/src/libicalvcal/CMakeLists.txt	2019-12-15 13:29:18.000000000 +0100
++++ libical-3.0.7/src/libicalvcal/CMakeLists.txt	2020-01-25 00:02:06.791547263 +0100
+@@ -26,13 +26,13 @@
+ )
+ 
+ add_library(icalvcal ${LIBRARY_TYPE} ${icalvcal_LIB_SRCS})
+-add_dependencies(icalvcal ical-header)
++add_dependencies(icalvcal ical-header ical)
+ if(NOT SHARED_ONLY)
+   add_library(icalvcal-static STATIC ${icalvcal_LIB_SRCS})
+   add_dependencies(icalvcal-static ical-header)
+ endif()
+ 
+-target_link_libraries(icalvcal ical)
++target_link_libraries(icalvcal -lical)
+ 
+ if(MSVC)
+   set_target_properties(icalvcal PROPERTIES PREFIX "lib")
