@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-MAGIC_MIRROR_VERSION = 1.7.1
+MAGIC_MIRROR_VERSION = 1.7.7
 MAGIC_MIRROR_SITE = $(call github,Risca,magicmirror,$(MAGIC_MIRROR_VERSION))
 MAGIC_MIRROR_LICENSE = MIT
 MAGIC_MIRROR_LICENSE_FILES = LICENSE
@@ -19,7 +19,7 @@ define MAGIC_MIRROR_BUILD_CMDS
 endef
 
 define MAGIC_MIRROR_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 755 -t $(TARGET_DIR)/usr/bin $(@D)/magicmirror
+	$(INSTALL) -D -m 755 -t $(TARGET_DIR)/usr/bin $(@D)/main/magicmirror
 endef
 
 define MAGIC_MIRROR_INSTALL_INIT_SYSV
