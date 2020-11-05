@@ -6,6 +6,10 @@
 # Setup HOME if it isn't set
 export $(su - $(whoami) -c /usr/bin/env | grep HOME)
 
+if [ -f /etc/conf.d/magic_mirror ] ; then
+	. /etc/conf.d/magic_mirror
+fi
+
 start() {
 	printf "Starting magic mirror: "
 	umask 077
