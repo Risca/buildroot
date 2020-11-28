@@ -4,11 +4,11 @@
 #
 ################################################################################
 
-MAGIC_MIRROR_VERSION = 1.9.14
+MAGIC_MIRROR_VERSION = 1.11.0
 MAGIC_MIRROR_SITE = $(call github,Risca,magicmirror,$(MAGIC_MIRROR_VERSION))
 MAGIC_MIRROR_LICENSE = MIT
 MAGIC_MIRROR_LICENSE_FILES = LICENSE
-MAGIC_MIRROR_DEPENDENCIES = qt5base libical
+MAGIC_MIRROR_DEPENDENCIES = qt5base libical libo2
 
 define MAGIC_MIRROR_CONFIGURE_CMDS
 	(cd $(@D); $(TARGET_MAKE_ENV) $(QT5_QMAKE))
