@@ -1,0 +1,8 @@
+config BR2_PACKAGE_LIBO2
+	bool "libo2"
+	depends on BR2_PACKAGE_QT5BASE_NETWORK
+	help
+	  This library encapsulates the OAuth 1.0 and 2.0 client authentication
+          flows, and the sending of authenticated HTTP requests.
+
+          The primary target is Qt Quick applications on embedded devices.
