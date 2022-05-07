@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-MAGIC_MIRROR_VERSION = 1.13.1
+MAGIC_MIRROR_VERSION = 1.15.0
 MAGIC_MIRROR_SITE = $(call github,Risca,magicmirror,$(MAGIC_MIRROR_VERSION))
 MAGIC_MIRROR_LICENSE = MIT
 MAGIC_MIRROR_LICENSE_FILES = LICENSE
