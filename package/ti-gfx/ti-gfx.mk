@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-TI_GFX_VERSION = 4_06_00_01
+TI_GFX_VERSION = 4_10_00_01
 TI_GFX_SOURCE = Graphics_SDK_setuplinux_$(TI_GFX_VERSION).bin
 
 TI_GFX_SO_VERSION = 1.10.2359475
@@ -60,7 +60,7 @@ TI_GFX_DEMO_MAKE_OPTS = \
 	PLAT_AR="$(TARGET_AR)"
 
 # The only required binary is pvrsrvctl all others are optional
-TI_GFX_BIN = pvrsrvinit
+TI_GFX_BIN = pvrsrvctl
 
 ifeq ($(BR2_PACKAGE_TI_GFX_DEBUG),y)
 TI_GFX_BIN += \
@@ -83,7 +83,7 @@ TI_GFX_DEMOS_LOC = GFX_Linux_SDK/OGLES2/SDKPackage/Demos
 TI_GFX_DEMOS_MAKE_LOC = OGLES2/Build/LinuxGeneric
 TI_GFX_DEMOS_BIN_LOC = OGLES2/Build/LinuxARMV7/ReleaseRaw/
 
-TI_GFX_HDR_DIRS = OGLES2/EGL OGLES2/GLES2 OGLES2/KHR \
+TI_GFX_HDR_DIRS = OGLES2/EGL OGLES2/EWS OGLES2/GLES2 OGLES2/KHR \
 	OGLES/GLES bufferclass_ti/ pvr2d/ wsegl/
 
 define TI_GFX_EXTRACT_CMDS
