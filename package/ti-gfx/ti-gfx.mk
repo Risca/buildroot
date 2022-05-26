@@ -118,6 +118,8 @@ define TI_GFX_INSTALL_LIBS
 	$(foreach lib,$(TI_GFX_LIBS),
 		$(INSTALL) -D -m 0644 $(@D)/$(TI_GFX_BIN_PATH)/$(lib).so \
 			$(1)/usr/lib/$(lib).so.$(TI_GFX_SO_VERSION); \
+		$(HOST_DIR)/bin/patchelf --set-soname $(lib).so.$(TI_GFX_SO_VERSION) \
+			$(1)/usr/lib/$(lib).so.$(TI_GFX_SO_VERSION); \
 		ln -sf $(lib).so.$(TI_GFX_SO_VERSION) \
 			$(1)/usr/lib/$(lib).so
 	)
@@ -129,6 +131,8 @@ define TI_GFX_INSTALL_LIBS
 			$(INSTALL) -D -m 0644 $(@D)/$(TI_GFX_BIN_PATH)/$(lib).so \
 				$(1)/usr/lib/$(lib).so.$(TI_GFX_SO_VERSION);
 		)
+		$(HOST_DIR)/bin/patchelf --set-soname $(lib).so.$(TI_GFX_SO_VERSION) \
+			$(1)/usr/lib/$(lib).so.$(TI_GFX_SO_VERSION); \
 		ln -sf $(lib).so.$(TI_GFX_SO_VERSION) \
 			$(1)/usr/lib/$(lib).so
 	)
